@@ -1,0 +1,480 @@
+{
+  "stages": {
+    "1": {
+      "name": "01. PO Approval Pending",
+      "preceding_stage": null,
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Procurement"],
+        "process_type": "approval",
+        "team_owner": "Procurement"
+      },
+      "fallback_calculation": {
+        "expression": "po_created_date"
+      },
+      "lead_time": 2
+    },
+    "2": {
+      "name": "02. Supplier Confirmation Pending",
+      "preceding_stage": "1",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Procurement", "Supplier"],
+        "process_type": "confirmation",
+        "team_owner": "Supplier"
+      },
+      "fallback_calculation": {
+        "expression": "max(po_approval_date, add_days(po_created_date, 1))"
+      },
+      "lead_time": 3
+    },
+    "3": {
+      "name": "03. PI Upload Pending",
+      "preceding_stage": "2",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Procurement", "Supplier"],
+        "process_type": "confirmation",
+        "team_owner": "Supplier"
+      },
+      "fallback_calculation": {
+        "expression": "supplier_confirmation_date"
+      },
+      "lead_time": 1
+    },
+    "4": {
+      "name": "04. PI Approval Pending",
+      "preceding_stage": "3",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Supplier", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Supplier"
+      },
+      "fallback_calculation": {
+        "expression": "supplier_confirmation_date"
+      },
+      "lead_time": 1
+    },
+    "5": {
+      "name": "05. PI Payment Pending",
+      "preceding_stage": "4",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Procurement", "Finance"],
+        "process_type": "payment",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "add_days(supplier_confirmation_date, 3)"
+      },
+      "lead_time": 2
+    },
+    "6": {
+      "name": "06. Packaging Pending",
+      "preceding_stage": "5",
+      "process_flow": {
+        "critical_path": false,
+        "parallel_processes": ["7", "8"],
+        "handoff_points": ["Finance", "Supplier"],
+        "process_type": "confirmation",
+        "team_owner": "Supplier"
+      },
+      "fallback_calculation": {
+        "expression": "add_days(pi_payment_date, 1)"
+      }
+    },
+    "7": {
+      "name": "07. Transperancy Label Pending",
+      "preceding_stage": "5",
+      "process_flow": {
+        "critical_path": false,
+        "parallel_processes": ["6", "8"],
+        "handoff_points": ["Supplier", "Finance"],
+        "process_type": "confirmation",
+        "team_owner": "Supplier"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_date"
+      },
+      "lead_time": 2
+    },
+    "8": {
+      "name": "08. PRD Pending",
+      "preceding_stage": "5",
+      "process_flow": {
+        "critical_path": false,
+        "parallel_processes": ["6", "7"],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "max(receive_first_prd_date, add_days(pi_payment_date, 2))"
+      },
+      "lead_time": 2
+    },
+    "9": {
+      "name": "09. Under Production",
+      "preceding_stage": "8",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "10": {
+      "name": "10. PRD Confirmation Pending",
+      "preceding_stage": "9",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "11": {
+      "name": "11. IM Sign-Off Pending",
+      "preceding_stage": "10",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "12": {
+      "name": "12. Ready for Batching Pending",
+      "preceding_stage": "11",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "13": {
+      "name": "13. Batch Creation Pending",
+      "preceding_stage": "12",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "14": {
+      "name": "14. SM Sign-Off Pending",
+      "preceding_stage": "13",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "15": {
+      "name": "15. CI Approval Pending",
+      "preceding_stage": "14",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "16": {
+      "name": "16. CI Payment Pending",
+      "preceding_stage": "15",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "17": {
+      "name": "17. QC Schedule Pending",
+      "preceding_stage": "16",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "18": {
+      "name": "18. FFW Booking Missing",
+      "preceding_stage": "17",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "19": {
+      "name": "19. Supplier Pickup Date Pending",
+      "preceding_stage": "18",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "20": {
+      "name": "20. Pre Pickup Check",
+      "preceding_stage": "19",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "21": {
+      "name": "21. FOB Pickup Pending",
+      "preceding_stage": "20",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "22": {
+      "name": "22. Non FOB Pickup Pending",
+      "preceding_stage": "21",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "23": {
+      "name": "23. INB Creation Pending",
+      "preceding_stage": "22",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "24": {
+      "name": "24. Mark In-Transit Pending",
+      "preceding_stage": "23",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "25": {
+      "name": "25. BL Approval Pending",
+      "preceding_stage": "24",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "26": {
+      "name": "26. BL Payment Pending - In Transit",
+      "preceding_stage": "25",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "27": {
+      "name": "27. BL Payment Pending - Arrived",
+      "preceding_stage": "26",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "28": {
+      "name": "28. Telex Release Pending",
+      "preceding_stage": "27",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "29": {
+      "name": "29. Stock Delivery Pending",
+      "preceding_stage": "28",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "30": {
+      "name": "30. Stock Receiving Pending",
+      "preceding_stage": "29",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    },
+    "31": {
+      "name": "31. Dispute - PO Closing Pending",
+      "preceding_stage": "30",
+      "process_flow": {
+        "critical_path": true,
+        "parallel_processes": [],
+        "handoff_points": ["Finance", "Procurement"],
+        "process_type": "confirmation",
+        "team_owner": "Finance"
+      },
+      "fallback_calculation": {
+        "expression": "pi_payment_confirmation_date"
+      },
+      "lead_time": 2
+    }
+  },
+  "metadata": {
+    "version": "1.0",
+    "description": "TAT Stage Configuration for Purchase Order Processing",
+    "calculation_types": {
+      "direct": "Direct mapping from source field",
+      "conditional": "Try conditions in order until one succeeds",
+      "max_of_fields": "Take maximum of available date fields",
+      "max_with_additions": "Take maximum of fields after adding specified days",
+      "plt_based": "Uses Production Lead Time (PLT) from data",
+      "max_with_eta": "Special handling for ETA calculations"
+    }
+  }
+}

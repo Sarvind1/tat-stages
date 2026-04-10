@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.*
+!.env.example
+
+# Environment & secrets
+.env.local
+.env.*.local
+creds.txt
+credentials*
+*secret*
+*token*
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Data files - Excel/CSV
+*.xlsx
+*.xls
+*.csv
+!requirements.txt
+
+# Generated output files
+*with_adjusted_timestamps.xlsx
+calculated_tats.xlsx
+calculated_ts_*.json
+calculated_ts_*.xlsx
+tat_summary_report.xlsx
+custom_delay_report.xlsx
+data_validation_issues.xlsx
+ts_small_with_adjusted_timestamps.xlsx
+
+# Visualization outputs
+*.png
+!bottleneck_analysis.png
+!sample_po_timeline.png
+!stage_dependencies.png
+!tat_distribution.png
+
+# Logs
+*.log
+logs/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+.env.local
